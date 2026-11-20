@@ -32,4 +32,3 @@ async def cmd_help(message: types.Message):
         "Если подходящих туров мало, бот предложит варианты с частичным совпадением!"
     )
     await message.answer(text)
-

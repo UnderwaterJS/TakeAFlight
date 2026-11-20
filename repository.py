@@ -3,7 +3,6 @@ from datetime import datetime, date
 from symtable import Class
 from typing import Optional, List
 
-from models import SearchCriteria, FeedTour
 from sqlalchemy import (Column, Integer, String, DateTime, Boolean, ForeignKey, Float, Text, JSON, Index, Date)
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy.orm import declarative_base, relationship, selectinload
