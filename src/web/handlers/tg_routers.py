@@ -32,3 +32,8 @@ async def cmd_help(message: types.Message):
         "Если подходящих туров мало, бот предложит варианты с частичным совпадением!"
     )
     await message.answer(text)
+
+@router.message(Command("whores"))
+async def cmd_whores(message: types.Message):
+    text = "Вы желаете вызвать шлюх? Что ж ваше право..."
+    await message.answer(text)

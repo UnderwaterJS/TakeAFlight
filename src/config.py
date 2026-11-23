@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field, field_validator, BaseModel
+from pydantic import field_validator, BaseModel
 
 class BotSettings(BaseModel):
     bot_token: str
@@ -7,6 +7,7 @@ class BotSettings(BaseModel):
     price_drop_percent: float
     
     @field_validator("bot_token")
+    @classmethod
     def validate_bot_token(cls, v):
         if not v or ":" not in v:
             raise ValueError("BOT_TKORN must be i na format 'numbers:letters'")
@@ -19,11 +20,12 @@ class ClientSettings(BaseModel):
     debug_mode: bool
 
 class ConfigSettings(BaseSettings):
-    config = SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_file = ".env",
         env_file_encoding = "utf-8",
+        env_nested_delimiter="__",
         case_sensitive = False)
-    bot_sets: BotSettings
-    client_sets: ClientSettings
+    bs: BotSettings
+    cs: ClientSettings
 
 s = ConfigSettings()
