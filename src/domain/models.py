@@ -1,17 +1,15 @@
 from dataclasses import dataclass
 from datetime import datetime
-import uuid
 
 @dataclass
 class DmHotel():
     id: int
-    type: str
-    meal: str
-    operator: str
-    rating: float
-    distance_for_sea: int
-    age: int
-    rooms: int
+    type: str | None
+    meal: str | None
+    operator: str | None
+    rating: float | None
+    distance_for_sea: int | None
+    age: int | None
 
 @dataclass
 class DmTour():
@@ -19,17 +17,26 @@ class DmTour():
     hotel: DmHotel
     dep_country: str
     arr_country: str
-    date: datetime
+    dep_town: str
+    arr_town: str
+    date_in: datetime
+    date_out: datetime
     nights: int
     p_amount: int
     price: float
 
 @dataclass
-class Criterias():
-    id: uuid.UUID
+class DmCriterias():
+    id: int
     dep_country: str 
     arr_country: str
-    date: datetime
+    dep_town: str
+    arr_town: str
+    date_in: datetime
+    date_out: datetime
     nights: int
     p_amount: int
     price: float
+    hotel_rate: float
+    meal: str
+    status: str
