@@ -9,14 +9,9 @@ class SearchService():
     def __init__(self, repo: Repository):
         self.repo = repo
 
-    def find_by_criteries(self, crit: DmCriterias) -> dict:
-        if crit.dep_town:
-            t = self.repo.get_tours_by_town()
-        elif crit.dep_country:
-            t = self.repo.get_tours_by_country()
-        res = self.sort_tours(t)
+    def make_search(self, crit: DmCriterias) -> list[DmTour]:
+        res = self.repo.find_by_criteries(crit)
         return res
 
-    def sort_tours(self, tours: DmTour) -> dict:
-        #dict {int: list[DmTour]}
-        pass
+    # def sort_tours(self, tours: list[DmTour]) -> list[DmTour]:
+    #     pass
