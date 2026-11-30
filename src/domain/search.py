@@ -10,22 +10,11 @@ class SearchService():
         self.repo = repo
 
     def make_search(self, crit: DmCriterias) -> list[DmTour]:
-        res = self.repo.find_by_criteries(crit)
+        t = self.repo.find_by_criteries(crit)
+        res = self.sort_tours(t, crit)
         return res
 
-    def sort_tours(self, tours: list[DmTour]) -> list[DmTour]:
-        n = len(tours)
-        if n <= 5:
-            return tours
-        copy = tours
-        res = []
-        while len(res) < 5:
-            min = copy[0].price
-            l = 0
-            for i in range(len(copy)):
-                if tours[i].price < min:
-                    min = tours[i].price
-                    l = i
-            res.append(copy[l])
-            del copy[l]
-        return res
+    def sort_tours(self, tours: list[DmTour], crit: DmCriterias) -> list[DmTour]:
+        res = [t for t in tours if (crit.price - 30000) <= t.price < crit.price]
+        res.sort(key=lambda t: t.price)
+        return res[:5]

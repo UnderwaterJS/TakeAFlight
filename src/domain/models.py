@@ -36,7 +36,7 @@ class DmCriterias():
     date_out: datetime | None
     nights: int | None
     p_amount: int | None
-    price: float | None
+    price: float
     hotel_rate: float | None #???????????
     meal: str | None
     status: str | None

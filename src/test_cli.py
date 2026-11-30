@@ -30,8 +30,7 @@ def main():
     text = input()
     crits = parse_crit(text)
     tours = ss.make_search(crits)
-    res = ss.sort_tours(tours)
-    print(*res, sep='\n')
+    print(*tours, sep='\n')
 
 if __name__ == "__main__":
     main()
