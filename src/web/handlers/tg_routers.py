@@ -33,7 +33,7 @@ async def cmd_help(message: types.Message):
     )
     await message.answer(text)
 
-@router.message(Command("whores"))
-async def cmd_whores(message: types.Message):
+@router.message(Command("search"))
+async def cmd_search(message: types.Message):
     text = "Вы желаете вызвать шлюх? Что ж ваше право..."
     await message.answer(text)

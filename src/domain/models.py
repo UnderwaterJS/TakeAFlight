@@ -28,15 +28,15 @@ class DmTour():
 @dataclass
 class DmCriterias():
     id: int
-    dep_country: str 
-    arr_country: str
-    dep_town: str
-    arr_town: str
+    dep_country: str | None
+    arr_country: str | None
+    dep_town: str | None
+    arr_town: str | None
     date_in: datetime
-    date_out: datetime
-    nights: int
-    p_amount: int
-    price: float
-    hotel_rate: float
-    meal: str
-    status: str
+    date_out: datetime | None
+    nights: int | None
+    p_amount: int | None
+    price: float | None
+    hotel_rate: float | None #???????????
+    meal: str | None
+    status: str | None

@@ -5,7 +5,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from web.handlers.tg_routers import router
 from config import s
-from datasource.repository import init_db
+from datasource.database import init_db
 
 logging.basicConfig(
     level=logging.INFO,
@@ -14,7 +14,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 async def main():
-    await init_db()
+    init_db()
     bot = Bot(
         token=s.bs.bot_token,
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
