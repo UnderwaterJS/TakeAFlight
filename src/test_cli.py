@@ -6,19 +6,19 @@ from datetime import datetime
 
 def parse_crit(crit: str):
     parts = crit.split()
-    if len(parts) != 5:
+    if len(parts) != 3:
         raise ValueError
-    tm = datetime.fromisoformat(parts[1])
+    #tm = datetime.fromisoformat(parts[1])
     return DmCriterias(id = 1, 
                        dep_country=" ",
                        arr_country=parts[0],
                        dep_town=" ",
                        arr_town=" ",
-                       date_in=tm,
+                       date_in=None,
                        date_out=None,
-                       nights=int(parts[2]),
-                       p_amount=int(parts[3]),
-                       price=float(parts[4]),
+                       nights=int(parts[1]),
+                       p_amount=None,
+                       price=float(parts[2]),
                        hotel_rate=None,
                        meal=" ",
                        status=" ")
@@ -29,7 +29,8 @@ def main():
     ss = SearchService(repo)
     text = input()
     crits = parse_crit(text)
-    res = ss.make_search(crits)
+    tours = ss.make_search(crits)
+    res = ss.sort_tours(tours)
     print(*res, sep='\n')
 
 if __name__ == "__main__":

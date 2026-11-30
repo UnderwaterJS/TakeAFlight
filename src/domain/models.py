@@ -32,7 +32,7 @@ class DmCriterias():
     arr_country: str | None
     dep_town: str | None
     arr_town: str | None
-    date_in: datetime
+    date_in: datetime | None
     date_out: datetime | None
     nights: int | None
     p_amount: int | None

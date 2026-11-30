@@ -15,9 +15,9 @@ class Repository():
         with self.session_fabr() as session:
             tours = session.scalars(select(ORMTour).where(ORMTour.arr_country == crit.arr_country,
                                                           ORMTour.price <= crit.price,
-                                                          ORMTour.nights == crit.nights,
-                                                          ORMTour.date_in == crit.date_in,
-                                                          ORMTour.p_amount == crit.p_amount)).all()
+                                                          ORMTour.nights == crit.nights)).all()
+                                                          #ORMTour.date_in == crit.date_in,
+                                                          #ORMTour.p_amount == crit.p_amount)).all()
             return [to_dmn_tour(t) for t in tours]
         
     #def maybe need func to download tours into db.
