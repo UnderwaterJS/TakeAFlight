@@ -1,4 +1,4 @@
-from domain.models import DmTour, DmHotel
+from domain.models import DmTour, DmHotel, DmCriterias
 from datetime import datetime
 
 def to_web_hotel(hotel: DmHotel) -> dict:
@@ -26,3 +26,19 @@ def to_web_tour(tour: DmTour) -> dict:
         "p_amount": tour.p_amount,
         "price": tour.price
     }
+    
+def to_dmn_crits(c: dict) -> DmCriterias:
+    return DmCriterias(
+    id = c.get(id),
+    dep_country = c.get("dep_country"),
+    arr_country = c.get("arr_country"),
+    dep_town = c.get("dep_town"),
+    arr_town = c.get("arr_town"),
+    date_in = c.get("date_in"),
+    date_out = c.get("date_out"),
+    nights = c.get("nights"),
+    p_amount = c.get("p_amount"),
+    price = c.get("price"),
+    hotel_rate = c.get("hotel_rate"),
+    meal = c.get("meal"),
+    status = c.get("status"))

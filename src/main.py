@@ -1,15 +1,15 @@
 import asyncio
 import logging
 from datasource.database import init_db
+from di.container import Container
+from fastapi import FastAPI
+from web.route import build_router
 
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
-
-async def main():
+def create_app():
     init_db()
+    cntr = Container()
+    app = FastAPI()
+    app.include_router(build_router(cntr.clr))
+    return app
 
-if __name__ == "__main__":
-    asyncio.run(main())
+app = create_app()

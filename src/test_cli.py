@@ -1,8 +1,11 @@
-from datasource.database import init_db, SessionFabric
-from datasource.repository import Repository
-from domain.search import SearchService
+from datasource.database import init_db #, SessionFabric
+# from datasource.repository import Repository
+# from domain.search import SearchService
 from domain.models import DmCriterias
-from datetime import datetime
+# from datetime import datetime
+from di.container import Container
+from fastapi import FastAPI
+from web.route import build_router
 
 def parse_crit(crit: str):
     parts = crit.split()
@@ -23,14 +26,23 @@ def parse_crit(crit: str):
                        meal=" ",
                        status=" ")
 
-def main():
-    init_db()
-    repo = Repository(SessionFabric)
-    ss = SearchService(repo)
-    text = input()
-    crits = parse_crit(text)
-    tours = ss.make_search(crits)
-    print(*tours, sep='\n')
+# def main():
+#     init_db()
+#     repo = Repository(SessionFabric)
+#     ss = SearchService(repo)
+#     text = input()
+#     crits = parse_crit(text)
+#     tours = ss.make_search(crits)
+#     print(*tours, sep='\n')
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
+
+def create_app():
+    init_db()
+    cntr = Container()
+    app = FastAPI()
+    app.include_router(build_router(cntr.clr))
+    return app
+
+app = create_app()
